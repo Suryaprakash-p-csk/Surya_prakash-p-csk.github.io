@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Shop</title>
+
+<style>
+
+body{
+font-family: Arial;
+margin:0;
+background:#f1f3f6;
+}
+
+header{
+background:#2874f0;
+color:white;
+padding:15px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+}
+
+.logo{
+font-size:22px;
+font-weight:bold;
+}
+
+.search{
+width:40%;
+padding:8px;
+border:none;
+border-radius:4px;
+}
+
+.cart-btn{
+background:#ff9f00;
+padding:8px 15px;
+border-radius:5px;
+cursor:pointer;
+}
+
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:20px;
+padding:20px;
+}
+
+.card{
+background:white;
+padding:15px;
+border-radius:10px;
+text-align:center;
+box-shadow:0 3px 8px rgba(0,0,0,0.2);
+}
+
+.card img{
+width:100%;
+height:150px;
+object-fit:cover;
+border-radius:8px;
+}
+
+.price{
+color:green;
+font-weight:bold;
+margin:10px 0;
+}
+
+button{
+background:#fb641b;
+border:none;
+color:white;
+padding:10px;
+border-radius:5px;
+cursor:pointer;
+}
+
+.cart{
+background:white;
+margin:20px;
+padding:20px;
+border-radius:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">Flipkart Lite</div>
+
+<input class="search" placeholder="Search for products">
+
+<div class="cart-btn">
+🛒 Cart (<span id="cartCount">0</span>)
+</div>
+
+</header>
+
+<section class="products">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500">
+<h3>Laptop</h3>
+<p class="price">₹50,000</p>
+<button onclick="addToCart('Laptop')">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500">
+<h3>Smartphone</h3>
+<p class="price">₹20,000</p>
+<button onclick="addToCart('Smartphone')">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500">
+<h3>Headphones</h3>
+<p class="price">₹3,000</p>
+<button onclick="addToCart('Headphones')">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=500">
+<h3>Smart Watch</h3>
+<p class="price">₹5,000</p>
+<button onclick="addToCart('Smart Watch')">Add to Cart</button>
+</div>
+
+</section>
+
+<section class="cart">
+<h2>Your Cart</h2>
+<ul id="cartList"></ul>
+</section>
+
+<script>
+
+let cartCount = 0
+
+function addToCart(product){
+
+cartCount++
+
+document.getElementById("cartCount").textContent = cartCount
+
+let item = document.createElement("li")
+
+item.textContent = product
+
+document.getElementById("cartList").appendChild(item)
+
+}
+
+</script>
+
+</body>
+</html>
